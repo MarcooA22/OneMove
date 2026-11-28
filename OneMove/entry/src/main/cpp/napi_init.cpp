@@ -1,4 +1,8 @@
+#include <string>
+
 #include "napi/native_api.h"
+#include "rawfile/raw_file_manager.h"
+#include "vision/ms_selftest.h"
 
 static napi_value Add(napi_env env, napi_callback_info info)
 {
@@ -26,11 +30,38 @@ static napi_value Add(napi_env env, napi_callback_info info)
 
 }
 
+// --- Grupo 1 (vision): autotest de inferencia. Prueba de entorno, no es la API final. ---
+// runModelSelfTest(resourceManager, "models/face_detector.ms"): string
+static napi_value RunModelSelfTestNapi(napi_env env, napi_callback_info info)
+{
+    size_t argc = 2;
+    napi_value args[2] = {nullptr};
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+    std::string result;
+    if (argc < 2) {
+        result = "ERROR: se esperan 2 argumentos (resourceManager, ruta rawfile)";
+    } else {
+        char path[256] = {0};
+        size_t len = 0;
+        napi_get_value_string_utf8(env, args[1], path, sizeof(path) - 1, &len);
+        NativeResourceManager *mgr = OH_ResourceManager_InitNativeResourceManager(env, args[0]);
+        result = motionaccess::RunModelSelfTest(mgr, std::string(path, len));
+        if (mgr != nullptr) {
+            OH_ResourceManager_ReleaseNativeResourceManager(mgr);
+        }
+    }
+    napi_value out;
+    napi_create_string_utf8(env, result.c_str(), result.size(), &out);
+    return out;
+}
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
 {
     napi_property_descriptor desc[] = {
-        { "add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr }
+        { "add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "runModelSelfTest", nullptr, RunModelSelfTestNapi, nullptr, nullptr, nullptr, napi_default, nullptr }
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;

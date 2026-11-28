@@ -44,7 +44,21 @@ Get-Verified "https://huggingface.co/litert-community/MediaPipe-FaceLandmarker/r
     (Join-Path $work "face_landmarker.task") $null
 Write-Host "NOTA: el hash del .task no esta publicado; anotadlo en docs/vision-engine.md."
 
-# 2) Convertidor para Windows x64
+# 2a) Convertidor para Linux x64 (el que se usa: ver convert_models_docker.ps1)
+$linux = @{
+    "2.7.1"  = @{
+        Url    = "https://ms-release.obs.cn-north-4.myhuaweicloud.com/2.7.1/MindSporeLite/lite/release/linux/x86_64/mindspore-lite-2.7.1-linux-x64.tar.gz"
+        Sha256 = "78d288af3355094e190aca0308fa1bafaec99826c0627c1f1f8896737ad5456f"
+    }
+    "2.11.0" = @{
+        Url    = "https://ms-release.obs.cn-north-4.myhuaweicloud.com/2.11.0/MindSporeLite/lite/release/linux/x86_64/mindspore-lite-2.11.0-linux-x64.tar.gz"
+        Sha256 = "f8374e70e05c30e967ad36a2ad9a5d6c68c0963513693d65773df17972235e6a"
+    }
+}
+$l = $linux[$ConverterVersion]
+Get-Verified $l.Url (Join-Path $work "mindspore-lite-$ConverterVersion-linux-x64.tar.gz") $l.Sha256
+
+# 2b) Convertidor para Windows x64. NO funciona en este PC: falta libssp-0.dll (mingw). Se conserva por si otro equipo la tiene.
 $c = $converters[$ConverterVersion]
 $zip = Join-Path $work "mindspore-lite-$ConverterVersion-win-x64.zip"
 Get-Verified $c.Url $zip $c.Sha256

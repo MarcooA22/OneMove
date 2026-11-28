@@ -11,5 +11,14 @@ endif()
 include_directories(${NATIVERENDER_ROOT_PATH}
                     ${NATIVERENDER_ROOT_PATH}/include)
 
-add_library(entry SHARED napi_init.cpp)
-target_link_libraries(entry PUBLIC libace_napi.z.so)
+# Grupo 1 (vision): motor de inferencia con MindSpore Lite
+add_library(entry SHARED
+    napi_init.cpp
+    vision/ms_model.cpp
+    vision/ms_selftest.cpp)
+
+target_link_libraries(entry PUBLIC
+    libace_napi.z.so
+    libhilog_ndk.z.so
+    librawfile.z.so
+    libmindspore_lite_ndk.so)
