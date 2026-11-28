@@ -1,0 +1,24 @@
+{
+  "source": "Official MediaPipe legacy assets",
+  "converter": "MindSpore Lite 2.1.0 Linux x86_64",
+  "files": {
+    "face_detection_short_range.ms": {
+      "bytes": 431224,
+      "sha256": "4aeef6e2e3d31290145fc3577c99a269e625cd5a7c5281e2a36d089543fea497"
+    },
+    "face_detection_short_range.tflite": {
+      "bytes": 229032,
+      "sha256": "3bc182eb9f33925d9e58b5c8d59308a760f4adea8f282370e428c51212c26633",
+      "url": "https://storage.googleapis.com/mediapipe-assets/face_detection_short_range.tflite"
+    },
+    "face_landmark.ms": {
+      "bytes": 2451440,
+      "sha256": "1ee13d698691088df87aa0cdf7be51ceda48edef5265d0815d18f539a4846b6c"
+    },
+    "face_landmark.tflite": {
+      "bytes": 1242398,
+      "sha256": "1055cb9d4a9ca8b8c688902a3a5194311138ba256bcc94e336d8373a5f30c814",
+      "url": "https://storage.googleapis.com/mediapipe-assets/face_landmark.tflite"
+    }
+  }
+}

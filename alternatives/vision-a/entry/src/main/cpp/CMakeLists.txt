@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+add_library(motionaccess_vision STATIC
+  gestures/gesture_engine.cpp calibration/calibration_engine.cpp
+  vision/image_processor.cpp vision/native_model.cpp vision/vision_pipeline.cpp
+  motion_access.cpp)
+set_target_properties(motionaccess_vision PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(motionaccess_vision PUBLIC cxx_std_17)
+target_include_directories(motionaccess_vision PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(motionaccess_vision PRIVATE -Wall -Wextra -Wpedantic)
+if(CMAKE_SYSTEM_NAME STREQUAL "OHOS" OR OHOS)
+  target_compile_definitions(motionaccess_vision PRIVATE MOTIONACCESS_OHOS=1)
+  target_link_libraries(motionaccess_vision PUBLIC mindspore_lite_ndk)
+elseif(MSLITE_ROOT)
+  target_compile_definitions(motionaccess_vision PRIVATE MOTIONACCESS_MSLITE=1)
+  target_include_directories(motionaccess_vision SYSTEM PRIVATE "${MSLITE_ROOT}/runtime")
+  find_library(MSLITE_LIBRARY NAMES mindspore-lite PATHS "${MSLITE_ROOT}/runtime/lib" NO_DEFAULT_PATH REQUIRED)
+  find_library(MSLITE_GLOG NAMES mindspore_glog libmindspore_glog.so.0 PATHS "${MSLITE_ROOT}/runtime/third_party/glog" NO_DEFAULT_PATH REQUIRED)
+  target_link_libraries(motionaccess_vision PUBLIC ${MSLITE_LIBRARY} ${MSLITE_GLOG})
+  # Linux's transitive runtime dependency on glog needs RPATH, not only RUNPATH.
+  target_link_options(motionaccess_vision INTERFACE -Wl,--disable-new-dtags)
+else()
+  message(STATUS "Core-only build; model initialization throws without MSLITE_ROOT or OHOS")
+endif()
+if(MOTIONACCESS_SANITIZE)
+  target_compile_options(motionaccess_vision PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(motionaccess_vision PUBLIC -fsanitize=address,undefined)
+endif()

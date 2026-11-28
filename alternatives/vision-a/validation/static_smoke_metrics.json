@@ -1,0 +1,106 @@
+{
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "fixtures": {
+    "portrait": {
+      "runtime": "native-mindspore",
+      "fixtureRepeated": true,
+      "iterations": 30,
+      "width": 820,
+      "height": 1024,
+      "present": true,
+      "quality": 1.0,
+      "meanPipelineMs": 3.519306,
+      "features": {
+        "valid": true,
+        "yawProxy": 0.01495,
+        "mouthAspect": 0.257881,
+        "leftEar": 0.200897,
+        "rightEar": 0.213679
+      }
+    },
+    "blank": {
+      "runtime": "native-mindspore",
+      "fixtureRepeated": true,
+      "iterations": 30,
+      "width": 820,
+      "height": 1024,
+      "present": false,
+      "quality": 0.0,
+      "meanPipelineMs": 2.544825,
+      "features": {
+        "valid": false,
+        "yawProxy": 0.0,
+        "mouthAspect": 0.0,
+        "leftEar": 0.0,
+        "rightEar": 0.0
+      }
+    },
+    "rotated90": {
+      "runtime": "native-mindspore",
+      "fixtureRepeated": true,
+      "iterations": 30,
+      "width": 1024,
+      "height": 820,
+      "present": true,
+      "quality": 1.0,
+      "meanPipelineMs": 3.160985,
+      "features": {
+        "valid": true,
+        "yawProxy": 0.014947,
+        "mouthAspect": 0.257883,
+        "leftEar": 0.200899,
+        "rightEar": 0.21368
+      }
+    },
+    "mirrored": {
+      "runtime": "native-mindspore",
+      "fixtureRepeated": true,
+      "iterations": 30,
+      "width": 820,
+      "height": 1024,
+      "present": true,
+      "quality": 1.0,
+      "meanPipelineMs": 2.310813,
+      "features": {
+        "valid": true,
+        "yawProxy": 0.014947,
+        "mouthAspect": 0.257884,
+        "leftEar": 0.200897,
+        "rightEar": 0.213677
+      }
+    },
+    "two_faces": {
+      "runtime": "native-mindspore",
+      "fixtureRepeated": true,
+      "iterations": 30,
+      "width": 1640,
+      "height": 1024,
+      "present": false,
+      "quality": 0.0,
+      "meanPipelineMs": 2.093352,
+      "features": {
+        "valid": false,
+        "yawProxy": 0.0,
+        "mouthAspect": 0.0,
+        "leftEar": 0.0,
+        "rightEar": 0.0
+      }
+    },
+    "missing_model": {
+      "exitCode": 1,
+      "errorReported": true
+    },
+    "wrong_input_shape": {
+      "exitCode": 1,
+      "errorReported": true
+    }
+  },
+  "orientationChecks": {
+    "rotated90_max_coordinate_error_pixels": 0.0010789999999999411,
+    "mirrored_max_coordinate_error_pixels": 0.0010890000000003397
+  },
+  "targetDeviceTested": false
+}

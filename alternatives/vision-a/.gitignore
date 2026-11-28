@@ -1,0 +1,7 @@
+build*/
+.deps/
+__pycache__/
+*.hap
+*.p12
+*.p7b
+local.properties

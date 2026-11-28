@@ -1,0 +1,25 @@
+PASS default_disabled
+PASS four_p0_gestures
+PASS sustained_does_not_repeat
+PASS release_rearms
+PASS natural_blink_not_selection
+PASS one_eye_does_not_close_both
+PASS loss_disarms_reacquisition
+PASS quality_nan_gap_reorder
+PASS ambiguous_simultaneous_suppressed
+PASS jitter_cannot_accumulate_hold
+PASS profile_validation
+PASS calibration_rest_and_three_reps
+PASS calibration_rejects_small_amplitude
+PASS two_sensitivity_configurations
+PASS calibration_refuses_same_direction_head_pair
+PASS frame_stride_channels_rotations
+PASS frame_invalid_and_letterbox
+PASS anchors_decode_nms
+PASS geometry_translation_scale_roll_invariant
+PASS lifecycle_without_backend
+PASS staggered_ambiguous_holds_suppressed
+PASS tremor_below_threshold
+PASS calibration_no_reused_frames_across_holds
+PASS calibration_detects_cross_gesture_overlap
+RESULT 24 passed, 0 failed
